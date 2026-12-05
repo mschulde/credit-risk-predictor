@@ -178,17 +178,18 @@ def plot_confusion_matrix(y_true, y_pred, labels, display_labels=None, title="Ma
     if ax is None:
         _, ax = plt.subplots(figsize=(1.1 * len(labels) + 3, 1.0 * len(labels) + 2.5))
     im = ax.imshow(cm_norm, cmap="Blues", vmin=0, vmax=1)
+    ax.grid(False)
     names = display_labels if display_labels is not None else labels
     ax.set_xticks(range(len(labels)), names)
     ax.set_yticks(range(len(labels)), names)
     for i in range(len(labels)):
         for j in range(len(labels)):
             ax.text(j, i, f"{cm[i, j]}\n({100 * cm_norm[i, j]:.1f}%)", ha="center", va="center",
-                    color="white" if cm_norm[i, j] > 0.5 else "black", fontsize=8)
-    ax.set_xlabel("Predicho")
-    ax.set_ylabel("Real")
+                    color="white" if cm_norm[i, j] > 0.5 else "black", fontsize=11 if len(labels) <= 3 else 8)
+    ax.set_xlabel("Clase predicha")
+    ax.set_ylabel("Clase real")
     ax.set_title(title)
-    plt.colorbar(im, ax=ax, fraction=0.046)
+    plt.colorbar(im, ax=ax, fraction=0.046, label="Proporción de la clase real")
     return ax
 
 
@@ -205,7 +206,7 @@ def plot_learning_curve_analysis(estimator, X, y, cv, scoring, title, train_size
         m, s = scores.mean(axis=1), scores.std(axis=1)
         ax.plot(sizes, m, "o-", label=label)
         ax.fill_between(sizes, m - s, m + s, alpha=0.2)
-    ax.set_xlabel("Tamaño de entrenamiento")
+    ax.set_xlabel("Tamaño del conjunto de entrenamiento (filas)")
     ax.set_ylabel(scoring)
     ax.set_title(title)
     ax.legend()
