@@ -1,0 +1,204 @@
+{
+  "modelos": {
+    "classification_default": {
+      "runner_up": {
+        "modelo": "XGBClassifier",
+        "artefacto": "classification_default/runner_up/model.joblib",
+        "cv": {
+          "pr_auc": 0.8272879502872025,
+          "std": 0.0028995841203772544
+        },
+        "regla_decision": "umbral = 0.4214 (max F1 con recall >= 0.80, OOF)",
+        "test": {
+          "accuracy": 0.8406356062943536,
+          "precision": 0.602996254681648,
+          "recall": 0.7947813822284908,
+          "f1": 0.6857316702160025,
+          "roc_auc": 0.9087507826478342,
+          "pr_auc": 0.8294216018165922,
+          "TN": 4322,
+          "FP": 742,
+          "FN": 291,
+          "TP": 1127,
+          "costo_medio": 0.33893859919777847,
+          "tasa_aprobacion": 0.7116630669546437,
+          "tasa_default_aprobados": 0.063082592672881
+        }
+      },
+      "champion": {
+        "modelo": "StackingClassifier",
+        "artefacto": "classification_default/champion/model.joblib",
+        "cv": {
+          "pr_auc": 0.8292505424659191,
+          "std": 0.004349692020123187
+        },
+        "regla_decision": "umbral = 0.1813 (max F1 con recall >= 0.80, OOF)",
+        "test": {
+          "accuracy": 0.8429497068805925,
+          "precision": 0.6071811361200429,
+          "recall": 0.7990126939351199,
+          "f1": 0.6900121802679658,
+          "roc_auc": 0.910901671579801,
+          "pr_auc": 0.8334931314275532,
+          "TN": 4331,
+          "FP": 733,
+          "FN": 285,
+          "TP": 1133,
+          "costo_medio": 0.33292193767355754,
+          "tasa_aprobacion": 0.7121258870718914,
+          "tasa_default_aprobados": 0.06174176776429809
+        }
+      }
+    },
+    "classification_grade": {
+      "runner_up": {
+        "modelo": "HistGradientBoostingClassifier",
+        "artefacto": "classification_grade/runner_up/model.joblib",
+        "cv": {
+          "f1_macro": 0.26732081999175816,
+          "std": 0.0070746839795475325
+        },
+        "regla_decision": "lambda = 0.3 (max F1-Macro OOF en la rejilla 0.0-1.0)",
+        "test": {
+          "f1_macro": 0.2609891585102355,
+          "f1_weighted": 0.4540149710405476,
+          "accuracy": 0.47145942610305464,
+          "adyacencia_pm1": 0.8526689293427955,
+          "roc_auc_ovr": 0.7050331210761135,
+          "log_loss": 1.2275346363098536,
+          "subestimacion_riesgo": 0.369176180191299,
+          "sobreestimacion_riesgo": 0.1593643937056464
+        }
+      },
+      "champion": {
+        "modelo": "RandomForestClassifier",
+        "artefacto": "classification_grade/champion/model.joblib",
+        "cv": {
+          "f1_macro": 0.28339833308049905,
+          "std": 0.013574434964435262
+        },
+        "regla_decision": "lambda = 0.1 (max F1-Macro OOF en la rejilla 0.0-1.0)",
+        "test": {
+          "f1_macro": 0.2587609490283107,
+          "f1_weighted": 0.4548471612052923,
+          "accuracy": 0.4682196852823203,
+          "adyacencia_pm1": 0.8451095340944152,
+          "roc_auc_ovr": 0.7441319846486409,
+          "log_loss": 1.2614059568522573,
+          "subestimacion_riesgo": 0.3421783400185128,
+          "sobreestimacion_riesgo": 0.18960197469916693
+        }
+      }
+    },
+    "regression_rate": {
+      "runner_up": {
+        "modelo": "XGBRegressor",
+        "artefacto": "regression_rate/runner_up/model.joblib",
+        "cv": {
+          "rmse": 2.689484943578048,
+          "std": 0.043843610191100994
+        },
+        "regla_decision": "intervalo 80 % = [pred -3.34, pred +3.60] p.p. (OOF)",
+        "test": {
+          "rmse": 2.715711470854624,
+          "mae": 2.171026706825176,
+          "r2": 0.3025584276529476,
+          "mape_pct": 22.28514123074592,
+          "banda_1pp": 0.28304451240231054,
+          "banda_2pp": 0.5312606184165817,
+          "cobertura_intervalo": 0.7971457696228338,
+          "subestimacion_gt_1pp": 0.3386000679578661,
+          "sobreestimacion_gt_1pp": 0.37835541963982333
+        }
+      },
+      "champion": {
+        "modelo": "StackingRegressor",
+        "artefacto": "regression_rate/champion/model.joblib",
+        "cv": {
+          "rmse": 2.6887583363847267,
+          "std": 0.04170054283976979
+        },
+        "regla_decision": "intervalo 80 % = [pred -3.34, pred +3.62] p.p. (OOF)",
+        "test": {
+          "rmse": 2.716137836073358,
+          "mae": 2.1713653563613113,
+          "r2": 0.30233941456941715,
+          "mape_pct": 22.292896184257614,
+          "banda_1pp": 0.2857628270472307,
+          "banda_2pp": 0.527013251783894,
+          "cobertura_intervalo": 0.7976554536187563,
+          "subestimacion_gt_1pp": 0.33622154264356097,
+          "sobreestimacion_gt_1pp": 0.3780156303092083
+        }
+      }
+    }
+  },
+  "datos": {
+    "dataset": "D:\\credit-risk-predictor-main\\credit-risk-predictor-main\\data\\credit_risk_dataset.csv",
+    "sha256": "f048f106769bf4d87a663b86fe01528d1a80f3a566e1377a2b7dcbbda2d256e4",
+    "filas_higienizadas": 32409,
+    "train": 25927,
+    "test": 6482,
+    "auditoria": [
+      {
+        "regla": "Registros originales",
+        "filas_eliminadas": 0,
+        "filas_resultantes": 32575
+      },
+      {
+        "regla": "Duplicados exactos",
+        "filas_eliminadas": 165,
+        "filas_resultantes": 32410
+      },
+      {
+        "regla": "person_age > 100",
+        "filas_eliminadas": 0,
+        "filas_resultantes": 32410
+      },
+      {
+        "regla": "person_emp_length > person_age",
+        "filas_eliminadas": 1,
+        "filas_resultantes": 32409
+      }
+    ]
+  },
+  "versiones": {
+    "python": "3.15.2",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "imbalanced-learn": "0.14.2",
+    "xgboost": "3.4.1"
+  },
+  "configuracion": {
+    "random_state": 42,
+    "test_size": 0.2,
+    "n_splits": 5,
+    "feature_engineering": true,
+    "preprocesamiento": {
+      "jitter_std": null,
+      "smote": false
+    },
+    "min_recall": 0.8,
+    "costos_fn_fp": [
+      5.0,
+      1.0
+    ],
+    "cuantiles_intervalo": [
+      0.1,
+      0.9
+    ]
+  },
+  "ultima_ejecucion": {
+    "fecha": "2026-12-09T14:12:51+00:00",
+    "tareas": [
+      "classification_default",
+      "classification_grade",
+      "regression_rate"
+    ],
+    "roles": [
+      "champion"
+    ],
+    "duracion_s": 871.3045284000109
+  }
+}

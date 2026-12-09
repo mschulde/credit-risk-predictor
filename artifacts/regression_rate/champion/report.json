@@ -1,0 +1,97 @@
+{
+  "tarea": "regression_rate",
+  "objetivo": "loan_int_rate",
+  "rol": "champion",
+  "modelo": "StackingRegressor",
+  "metrica_principal": "rmse",
+  "cv": {
+    "media": 2.6887583363847267,
+    "std": 0.04170054283976979,
+    "pliegues": [
+      2.7520714982632213,
+      2.643758952600904,
+      2.6554230832390195,
+      2.66946316132516,
+      2.723074986495328
+    ]
+  },
+  "regla_decision": {
+    "q_low": -3.3366978615995335,
+    "q_high": 3.621871155817491,
+    "quantiles": [
+      0.1,
+      0.9
+    ],
+    "kind": "residual_interval"
+  },
+  "regla_descripcion": "intervalo 80 % = [pred -3.34, pred +3.62] p.p. (OOF)",
+  "oof": {
+    "regla_calibrada": {
+      "rmse": 2.689080228296647,
+      "mae": 2.1621590719325896,
+      "r2": 0.3107784693493123,
+      "mape_pct": 22.358140817542623,
+      "banda_1pp": 0.2787570959067822,
+      "banda_2pp": 0.5279354645951598,
+      "cobertura_intervalo": 0.7999914635707883,
+      "subestimacion_gt_1pp": 0.3347560715352768,
+      "sobreestimacion_gt_1pp": 0.38648683255794103
+    }
+  },
+  "test": {
+    "regla_calibrada": {
+      "rmse": 2.716137836073358,
+      "mae": 2.1713653563613113,
+      "r2": 0.30233941456941715,
+      "mape_pct": 22.292896184257614,
+      "banda_1pp": 0.2857628270472307,
+      "banda_2pp": 0.527013251783894,
+      "cobertura_intervalo": 0.7976554536187563,
+      "subestimacion_gt_1pp": 0.33622154264356097,
+      "sobreestimacion_gt_1pp": 0.3780156303092083
+    }
+  },
+  "n_train": 23429,
+  "n_test": 5886,
+  "tiempos_s": {
+    "oof": 219.24188749998575,
+    "ajuste_final": 47.51130730001023
+  },
+  "comparacion_cuaderno": {
+    "cv": {
+      "pipeline": 2.6887583363847267,
+      "cuaderno": 2.6907,
+      "diferencia": -0.0019416636152733702
+    },
+    "regla.q_low": {
+      "pipeline": -3.3366978615995335,
+      "cuaderno": -3.34,
+      "diferencia": 0.0033021384004663368
+    },
+    "regla.q_high": {
+      "pipeline": 3.621871155817491,
+      "cuaderno": 3.63,
+      "diferencia": -0.00812884418250892
+    },
+    "test.rmse": {
+      "pipeline": 2.716137836073358,
+      "cuaderno": 2.7181,
+      "diferencia": -0.0019621639266422797
+    },
+    "test.mae": {
+      "pipeline": 2.1713653563613113,
+      "cuaderno": 2.173,
+      "diferencia": -0.0016346436386887042
+    },
+    "test.r2": {
+      "pipeline": 0.30233941456941715,
+      "cuaderno": 0.3013,
+      "diferencia": 0.0010394145694171408
+    },
+    "test.cobertura_intervalo": {
+      "pipeline": 0.7976554536187563,
+      "cuaderno": 0.7973,
+      "diferencia": 0.0003554536187563295
+    }
+  }
+}

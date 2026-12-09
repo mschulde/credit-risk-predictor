@@ -1,0 +1,50 @@
+08:53:52 | INFO | Inicio del pipeline | tareas=['classification_default', 'classification_grade', 'regression_rate'] | roles=['runner_up']
+08:53:52 | INFO | Datos higienizados: 32,409 filas (auditoría: Duplicados exactos: -165; person_emp_length > person_age: -1)
+08:53:53 | INFO | Partición maestra: Train 25,927 | Test 6,482
+08:53:53 | INFO | Tarea classification_default: Train (25927, 9) | Test (6482, 9)
+08:53:53 | INFO | [classification_default | runner_up: XGBClassifier] predicciones Out-of-Fold (5 pliegues)...
+08:53:56 | INFO | [classification_default | runner_up: XGBClassifier] pr_auc CV = 0.8273 +/- 0.0029 (3s)
+08:53:56 | INFO | [classification_default | runner_up: XGBClassifier] regla de decisión: umbral = 0.4214 (max F1 con recall >= 0.80, OOF)
+08:53:57 | INFO | [classification_default | runner_up: XGBClassifier] ajuste sobre Train completo (1s)
+08:53:57 | INFO | [classification_default | runner_up: XGBClassifier] Test pr_auc = 0.8294
+08:53:57 | INFO | [classification_default | runner_up] artefactos guardados en D:\credit-risk-predictor-main\credit-risk-predictor-main\artifacts\classification_default\runner_up
+08:53:57 | INFO | Tarea classification_grade: Train (25927, 9) | Test (6482, 9)
+08:53:57 | INFO | [classification_grade | runner_up: HistGradientBoostingClassifier] predicciones Out-of-Fold (5 pliegues)...
+08:54:02 | INFO | [classification_grade | runner_up: HistGradientBoostingClassifier] f1_macro CV = 0.2673 +/- 0.0071 (5s)
+08:54:02 | INFO | [classification_grade | runner_up: HistGradientBoostingClassifier] regla de decisión: lambda = 0.3 (max F1-Macro OOF en la rejilla 0.0-1.0)
+08:54:03 | INFO | [classification_grade | runner_up: HistGradientBoostingClassifier] ajuste sobre Train completo (1s)
+08:54:03 | INFO | [classification_grade | runner_up: HistGradientBoostingClassifier] Test f1_macro = 0.2610
+08:54:04 | INFO | [classification_grade | runner_up] artefactos guardados en D:\credit-risk-predictor-main\credit-risk-predictor-main\artifacts\classification_grade\runner_up
+08:54:04 | INFO | Tarea regression_rate: Train (23429, 9) | Test (5886, 9)
+08:54:04 | INFO | [regression_rate | runner_up: XGBRegressor] predicciones Out-of-Fold (5 pliegues)...
+08:54:11 | INFO | [regression_rate | runner_up: XGBRegressor] rmse CV = 2.6895 +/- 0.0438 (7s)
+08:54:11 | INFO | [regression_rate | runner_up: XGBRegressor] regla de decisión: intervalo 80 % = [pred -3.34, pred +3.60] p.p. (OOF)
+08:54:13 | INFO | [regression_rate | runner_up: XGBRegressor] ajuste sobre Train completo (2s)
+08:54:13 | INFO | [regression_rate | runner_up: XGBRegressor] Test rmse = 2.7157
+08:54:13 | INFO | [regression_rate | runner_up] artefactos guardados en D:\credit-risk-predictor-main\credit-risk-predictor-main\artifacts\regression_rate\runner_up
+08:54:13 | INFO | Pipeline completado en 0.3 min. Manifiesto: D:\credit-risk-predictor-main\credit-risk-predictor-main\artifacts\manifest.json
+08:58:20 | INFO | Inicio del pipeline | tareas=['classification_default', 'classification_grade', 'regression_rate'] | roles=['champion']
+08:58:20 | INFO | Datos higienizados: 32,409 filas (auditoría: Duplicados exactos: -165; person_emp_length > person_age: -1)
+08:58:20 | INFO | Partición maestra: Train 25,927 | Test 6,482
+08:58:20 | INFO | Tarea classification_default: Train (25927, 9) | Test (6482, 9)
+08:58:20 | INFO | [classification_default | champion: StackingClassifier] predicciones Out-of-Fold (5 pliegues)...
+09:05:05 | INFO | [classification_default | champion: StackingClassifier] pr_auc CV = 0.8293 +/- 0.0043 (405s)
+09:05:05 | INFO | [classification_default | champion: StackingClassifier] regla de decisión: umbral = 0.1813 (max F1 con recall >= 0.80, OOF)
+09:07:06 | INFO | [classification_default | champion: StackingClassifier] ajuste sobre Train completo (121s)
+09:07:07 | INFO | [classification_default | champion: StackingClassifier] Test pr_auc = 0.8335
+09:07:09 | INFO | [classification_default | champion] artefactos guardados en D:\credit-risk-predictor-main\credit-risk-predictor-main\artifacts\classification_default\champion
+09:07:09 | INFO | Tarea classification_grade: Train (25927, 9) | Test (6482, 9)
+09:07:09 | INFO | [classification_grade | champion: RandomForestClassifier] predicciones Out-of-Fold (5 pliegues)...
+09:08:04 | INFO | [classification_grade | champion: RandomForestClassifier] f1_macro CV = 0.2834 +/- 0.0136 (55s)
+09:08:04 | INFO | [classification_grade | champion: RandomForestClassifier] regla de decisión: lambda = 0.1 (max F1-Macro OOF en la rejilla 0.0-1.0)
+09:08:17 | INFO | [classification_grade | champion: RandomForestClassifier] ajuste sobre Train completo (13s)
+09:08:18 | INFO | [classification_grade | champion: RandomForestClassifier] Test f1_macro = 0.2588
+09:08:23 | INFO | [classification_grade | champion] artefactos guardados en D:\credit-risk-predictor-main\credit-risk-predictor-main\artifacts\classification_grade\champion
+09:08:23 | INFO | Tarea regression_rate: Train (23429, 9) | Test (5886, 9)
+09:08:23 | INFO | [regression_rate | champion: StackingRegressor] predicciones Out-of-Fold (5 pliegues)...
+09:12:02 | INFO | [regression_rate | champion: StackingRegressor] rmse CV = 2.6888 +/- 0.0417 (219s)
+09:12:02 | INFO | [regression_rate | champion: StackingRegressor] regla de decisión: intervalo 80 % = [pred -3.34, pred +3.62] p.p. (OOF)
+09:12:49 | INFO | [regression_rate | champion: StackingRegressor] ajuste sobre Train completo (48s)
+09:12:50 | INFO | [regression_rate | champion: StackingRegressor] Test rmse = 2.7161
+09:12:51 | INFO | [regression_rate | champion] artefactos guardados en D:\credit-risk-predictor-main\credit-risk-predictor-main\artifacts\regression_rate\champion
+09:12:51 | INFO | Pipeline completado en 14.5 min. Manifiesto: D:\credit-risk-predictor-main\credit-risk-predictor-main\artifacts\manifest.json

@@ -1,0 +1,82 @@
+{
+  "tarea": "regression_rate",
+  "objetivo": "loan_int_rate",
+  "rol": "runner_up",
+  "modelo": "XGBRegressor",
+  "metrica_principal": "rmse",
+  "cv": {
+    "media": 2.689484943578048,
+    "std": 0.043843610191100994,
+    "pliegues": [
+      2.7540476970964467,
+      2.6433397092647217,
+      2.6531826314762044,
+      2.66813057279941,
+      2.7287241072534574
+    ]
+  },
+  "regla_decision": {
+    "q_low": -3.337639755249023,
+    "q_high": 3.6027459106445336,
+    "quantiles": [
+      0.1,
+      0.9
+    ],
+    "kind": "residual_interval"
+  },
+  "regla_descripcion": "intervalo 80 % = [pred -3.34, pred +3.60] p.p. (OOF)",
+  "oof": {
+    "regla_calibrada": {
+      "rmse": 2.689840614507463,
+      "mae": 2.1631809530421404,
+      "r2": 0.31038863446199205,
+      "mape_pct": 22.360434999265134,
+      "banda_1pp": 0.278031499423791,
+      "banda_2pp": 0.5294293397072005,
+      "cobertura_intervalo": 0.7999914635707883,
+      "subestimacion_gt_1pp": 0.33620726450125915,
+      "sobreestimacion_gt_1pp": 0.38576123607494983
+    }
+  },
+  "test": {
+    "regla_calibrada": {
+      "rmse": 2.715711470854624,
+      "mae": 2.171026706825176,
+      "r2": 0.3025584276529476,
+      "mape_pct": 22.28514123074592,
+      "banda_1pp": 0.28304451240231054,
+      "banda_2pp": 0.5312606184165817,
+      "cobertura_intervalo": 0.7971457696228338,
+      "subestimacion_gt_1pp": 0.3386000679578661,
+      "sobreestimacion_gt_1pp": 0.37835541963982333
+    }
+  },
+  "n_train": 23429,
+  "n_test": 5886,
+  "tiempos_s": {
+    "oof": 7.473810199997388,
+    "ajuste_final": 1.5209967999835499
+  },
+  "comparacion_cuaderno": {
+    "cv": {
+      "pipeline": 2.689484943578048,
+      "cuaderno": 2.6929,
+      "diferencia": -0.0034150564219519453
+    },
+    "test.rmse": {
+      "pipeline": 2.715711470854624,
+      "cuaderno": 2.7188,
+      "diferencia": -0.00308852914537594
+    },
+    "test.mae": {
+      "pipeline": 2.171026706825176,
+      "cuaderno": 2.1739,
+      "diferencia": -0.0028732931748240986
+    },
+    "test.r2": {
+      "pipeline": 0.3025584276529476,
+      "cuaderno": 0.301,
+      "diferencia": 0.0015584276529476138
+    }
+  }
+}
